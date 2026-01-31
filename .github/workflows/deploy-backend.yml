@@ -1,0 +1,49 @@
+name: Deploy Backend
+
+on:
+  push:
+    branches: [ development ]                # change if needed
+    paths:
+      - '**'                    # adjust to your backend path in the repo
+      - .github/workflows/deploy-backend.yml
+  workflow_dispatch:
+    inputs:
+      run_npm:
+        description: "Force npm install? true/false (overrides commit message)"
+        required: false
+        default: ""
+      npm_flags:
+        description: "Flags to pass to npm (e.g. --omit=optional)"
+        required: false
+        default: ""
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script_stop: true
+          envs: BACKEND_DIR,BRANCH,PM2_APP,COMMIT_MSG,RUN_NPM,NPM_FLAGS
+          script: |
+            # ---- required vars (set these as Repo Variables or hardcode) ----
+            export BACKEND_DIR="${{ vars.BACKEND_DIR }}"     # e.g. /var/www/myapp-backend
+            export BRANCH="${{ vars.DEPLOY_BRANCH }}"        # e.g. main
+            export PM2_APP="${{ vars.PM2_APP }}"             # e.g. buzoku-backend
+
+            # commit message for [no-npm] / NPM-Flags: parsing
+            export COMMIT_MSG="${{ github.event.head_commit.message }}"
+
+            # Manual overrides when triggered via workflow_dispatch
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              if [ -n "${{ inputs.run_npm }}" ]; then export RUN_NPM="${{ inputs.run_npm }}"; fi
+              if [ -n "${{ inputs.npm_flags }}" ]; then export NPM_FLAGS="${{ inputs.npm_flags }}"; fi
+            fi
+
+            # run your backend deploy script on the server
+            bash "$BACKEND_DIR/deploy.sh"

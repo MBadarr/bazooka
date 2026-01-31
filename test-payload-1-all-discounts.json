@@ -1,0 +1,42 @@
+{
+  "userId": "68dfd927d4e7e666b3b05b98",
+  "vendorId": "68dfe238329de0a375d28c63",
+  "transactionId": null,
+  "items": [
+    {
+      "vendorId": "68dfe238329de0a375d28c63",
+      "userId": "68dfd927d4e7e666b3b05b98",
+      "productId": "68dfe62c329de0a375d28c93",
+      "title": "Smart LED TV 55 Inch",
+      "description": "Ultra HD smart LED TV with 4K resolution",
+      "categoryId": "68cd674c8f05b6f974354620",
+      "subcategoryId": "68cd674c8f05b6f974354647",
+      "quantity": 4,
+      "unitPriceCents": 25000,
+      "finalPriceCents": 100000,
+      "appliedPromotionId": "68dfe8a1329de0a375d28cec",
+      "isLoyaltyPointsAvailable": true,
+      "imageUrls": [
+        "https://example.com/images/products/tv-main.jpg"
+      ]
+    }
+  ],
+  "currency": "KWD",
+  "totals": {
+    "subtotalCents": 100000,
+    "shippingCents": 0,
+    "handlingCents": 0,
+    "totalPayableCents": 100000
+  },
+  "userAddressId": null,
+  "customerNotes": "Test order with all discounts",
+  "paymentMethod": "cash_on_delivery",
+  "couponCode": "TUYZL87J",
+  "appliedLoyaltyPoints": 500,
+  "availableLoyaltyPoints": 3000,
+  "pointsDiscountAmount": 5,
+  "metadata": {
+    "source": "comprehensive_test",
+    "testCase": "all_discounts"
+  }
+}

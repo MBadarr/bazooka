@@ -1,0 +1,39 @@
+{
+  "userId": "65f1c2a0e6a4e5b1a1c3d5e7",
+  "vendorId": "65f1c2a0e6a4e5b1a1c3d5e8",
+  "transactionId": "TXN-1234567890",
+  "items": [
+    {
+      "vendorId": "65f1c2a0e6a4e5b1a1c3d5e8",
+      "userId": "65f1c2a0e6a4e5b1a1c3d5e7",
+      "productId": "66aa22bb33cc44dd55ee66ff",
+      "title": "iPhone 15 Pro",
+      "description": "256GB, Black",
+      "categoryId": "66aa22bb33cc44dd55ee6601",
+      "subcategoryId": "66aa22bb33cc44dd55ee6602",
+      "quantity": 1,
+      "unitPriceCents": 29900,
+      "appliedPromotionId": "66aa22bb33cc44dd55ee6610",
+      "isLoyaltyPointsAvailable": true,
+      "imageUrls": [
+        "https://cdn.example.com/products/iphone15pro/main.jpg"
+      ]
+    }
+  ],
+  "currency": "KWD",
+  "totals": {
+    "subtotalCents": 29900,
+    "shippingCents": 0,
+    "handlingCents": 0
+  },
+  "userAddressId": "66aa22bb33cc44dd55ee6603",
+  "customerNotes": "Leave with security if not available",
+  "paymentMethod": "card",
+  "couponCode": "WELCOME10",
+  "appliedLoyaltyPoints": 100,
+  "availableLoyaltyPoints": 10000,
+  "pointsDiscountAmount": 1,
+  "metadata": {
+    "source": "mobile_app"
+  }
+}
